@@ -37,6 +37,7 @@
 
   // ---------- タイトル ----------
   function title() {
+    MQ.bgm('map');
     const el = screen('title', `
       <div class="title-logo"><h1>まなびクエスト</h1><p>こたえて たたかう 4教科の ぼうけん</p></div>
       <div class="title-menu">
@@ -61,7 +62,7 @@
     store.slots.forEach((s, i) => {
       const c = h(`<div class="slot"><div class="no">きろく ${i + 1}</div></div>`);
       if (s) {
-        const fc = h('<div class="sface"></div>'); fc.append(MQ.drawSprite(document.createElement('canvas'), MQ.SPR.hero, 7));
+        const fc = h('<div class="sface"></div>'); fc.append(MQ.heroCanvas(s.costume, 7));
         const done = s.cleared.reduce((p, v) => p + v, 0);
         c.append(fc, h(`<div class="nm">${esc(s.name)}</div>`), h(`<div class="sline"><span class="lvb">Lv${s.lv}</span> ${s.grade}年</div>`),
           h(`<div class="sprog">${MQ.STAGES.map((t, k) => `<i class="${s.cleared[k] >= 5 ? 'on' : s.cleared[k] ? 'half' : ''}"></i>`).join('')}</div>`),
@@ -82,7 +83,8 @@
   }
   function fixup(p) { // 古い記録に足りないものを足す
     p.decks = p.decks || {}; p.dex = p.dex || []; p.waza = p.waza || []; p.stats = p.stats || { solved: 0, correct: 0, hard: 0, bySubj: {} };
-    p.stats.bySubj = p.stats.bySubj || {}; p.wazaBoost = p.wazaBoost || 0; p.gauge = p.gauge || 0;
+    p.stats.bySubj = p.stats.bySubj || {}; p.wazaBoost = p.wazaBoost || 0; p.gauge = p.gauge || 0; p.costumes = p.costumes || []; if (p.costume === undefined) p.costume = null;
+    if (p.bag.wazaR) { p.bag.waza = (p.bag.waza || 0) + p.bag.wazaR; delete p.bag.wazaR; }
     if (p.hp > MQ.maxHp(p)) p.hp = MQ.maxHp(p);
   }
 
@@ -123,10 +125,11 @@
       <div class="coinbox" id="coinbox">${P.coins}</div></div>`;
   }
   function fillHud(el) {
-    const f = $('#face', el); if (f) { const c = MQ.drawSprite(document.createElement('canvas'), MQ.SPR.hero.slice(0, 9), 6); f.append(c); }
+    const f = $('#face', el); if (f) { const c = MQ.heroCanvas(P.costume, 6, 9); f.append(c); }
     const cb = $('#coinbox', el); if (cb) cb.prepend(MQ.spriteCanvas('coin', 4));
   }
   function map() {
+    MQ.bgm('map');
     if (viewStage === null) viewStage = stageOf(P);
     const s = viewStage, st = MQ.STAGES[s], cl = P.cleared[s];
     if (selArea === null || selArea > Math.min(cl, 4)) selArea = Math.min(cl, 4);
@@ -141,6 +144,7 @@
       <div class="mapmenu2">
         <button class="btn" id="bag"><span class="ic" data-ic="potion"></span>かばん</button>
         <button class="btn ${P.coins >= CFG.gachaCost ? 'glow' : ''}" id="gacha"><span class="ic" data-ic="machine"></span>ガチャ${P.coins >= CFG.gachaCost ? '<span class="nbadge">ひける！</span>' : ''}</button>
+        <button class="btn" id="cls"><span class="ic" data-ic="cos"></span>きがえ</button>
         <button class="btn" id="dex"><span class="ic" data-ic="book"></span>図鑑</button>
         <button class="btn" id="set"><span class="ic" data-ic="gear"></span>設定</button>
       </div>`);
@@ -164,15 +168,16 @@
       el.append(h(`<div class="nlabel" style="left:${x}px;top:${y + sz / 2 + 6}px">${lock ? '？？？' : MQ.AREA_NAMES[s][a]}</div>`));
       if (boss) { const b = MQ.enemyCanvas(MQ.BOSSES[s], 4, true); b.className = 'mini bossmini' + (done ? ' beaten' : ''); b.style.left = (x - b.width * 2) + 'px'; b.style.top = (y - sz / 2 - b.height * 4 + 18) + 'px'; el.append(b); }
       if (next || (cl >= 5 && boss)) {
-        const hr = MQ.spriteCanvas('hero', 4); hr.className = 'mini heromini'; hr.style.left = (x - sz / 2 - 66) + 'px'; hr.style.top = (y - 70) + 'px'; el.append(hr);
+        const hr = MQ.heroCanvas(P.costume, 4); hr.className = 'mini heromini'; hr.style.left = (x - sz / 2 - 66) + 'px'; hr.style.top = (y - 70) + 'px'; el.append(hr);
         if (next) { const ar = MQ.spriteCanvas('arrow', 5); ar.className = 'mini narrow'; ar.style.left = (x - 22) + 'px'; ar.style.top = (y - sz / 2 - 40 - (boss ? 70 : 0)) + 'px'; el.append(ar); }
       }
     });
-    el.querySelectorAll('[data-ic]').forEach(sp => { const k = sp.dataset.ic; sp.append(k === 'potion' ? MQ.potionCanvas('heal', 4) : k === 'machine' ? MQ.spriteCanvas('machine', 2, { c: '#3fd0ff', 1: '#e8343b', 2: '#9e1f2a', 3: '#ffcc33', g: '#cfe8ff' }) : MQ.spriteCanvas(k, 4, k === 'book' ? { 1: '#ff5a5a', 2: '#a8283a' } : null)); });
+    el.querySelectorAll('[data-ic]').forEach(sp => { const k = sp.dataset.ic; sp.append(k === 'cos' ? MQ.heroCanvas(P.costume, 2.4, 9) : k === 'potion' ? MQ.potionCanvas('heal', 4) : k === 'machine' ? MQ.spriteCanvas('machine', 2, { c: '#3fd0ff', 1: '#e8343b', 2: '#9e1f2a', 3: '#ffcc33', g: '#cfe8ff' }) : MQ.spriteCanvas(k, 4, k === 'book' ? { 1: '#ff5a5a', 2: '#a8283a' } : null)); });
     el.querySelectorAll('.stab').forEach(b => b.onclick = () => { MQ.sfx('select'); viewStage = +b.dataset.s; selArea = null; map(); });
     $('#bag').onclick = () => { MQ.sfx('select'); bag(map); };
     $('#gacha').onclick = () => { MQ.sfx('select'); gacha(); };
     $('#dex').onclick = () => { MQ.sfx('select'); dex(); };
+    $('#cls').onclick = () => { MQ.sfx('select'); closet(map); };
     $('#set').onclick = () => { MQ.sfx('select'); settings(); };
 
     function card() {
@@ -205,6 +210,7 @@
   }
   function battle() {
     const { s, a, i } = B, boss = a === 4;
+    MQ.bgm(boss ? 'boss' : 'battle');
     const en = MQ.enemyFor(s, a, i), lv = MQ.enemyLevel(s, a, i), es = MQ.enemyStats(lv, boss);
     Object.assign(B, { en, lv, es, ehp: es.hp, boss, hpAtStart: P.hp, subj: boss ? MQ.SUBJ_KEYS[0] : en.subj, buff: {} });
     const dots = boss ? '<span class="bossb">BOSS</span>' : [0, 1, 2].map(k => `<i class="${k < i ? 'done' : k === i ? 'now' : ''}"></i>`).join('');
@@ -235,8 +241,8 @@
     const x = bg.getContext('2d'); x.fillStyle = 'rgba(0,0,0,.28)';
     [[62, 137, 26], [232, 138, boss ? 40 : 32]].forEach(([cx, cy, rw]) => { for (let dy = -3; dy <= 3; dy++) { const w = Math.round(rw * Math.sqrt(1 - dy * dy / 10)); x.fillRect(cx - w, cy + dy, w * 2, 1); } });
     el.prepend(bg);
-    $('#bface').append(MQ.drawSprite(document.createElement('canvas'), MQ.SPR.hero.slice(0, 9), 6));
-    const hero = MQ.spriteCanvas('hero', 10); hero.className = 'sp'; hero.id = 'hero'; hero.style.left = '150px'; hero.style.top = '350px';
+    $('#bface').append(MQ.heroCanvas(P.costume, 6, 9));
+    const hero = MQ.heroCanvas(P.costume, 10); hero.className = 'sp'; hero.id = 'hero'; hero.style.left = '150px'; hero.style.top = '350px';
     const sc = boss ? 15 : 13;
     const ec = MQ.enemyCanvas(en, sc, boss); ec.className = 'sp e'; ec.id = 'enemy';
     ec.style.left = (930 - ec.width * sc / 2) + 'px'; ec.style.top = (556 - ec.height * sc) + 'px';
@@ -477,8 +483,9 @@
   function statusHtml() {
     return `<div class="st">レベル<b>Lv${P.lv}</b></div>
       <div class="st">HP<b>${P.hp} / ${MQ.maxHp(P)}</b></div>
-      <div class="st">攻撃力<b>${P.atk}</b></div>
-      <div class="st">防御力<b>${P.def}</b></div>
+      <div class="st">攻撃力<b>${MQ.atkOf(P)}${MQ.atkOf(P) > P.atk ? `<small>（服+${MQ.atkOf(P) - P.atk}）</small>` : ''}</b></div>
+      <div class="st">防御力<b>${MQ.defOf(P)}${MQ.defOf(P) > P.def ? `<small>（服+${MQ.defOf(P) - P.def}）</small>` : ''}</b></div>
+      <div class="st">コスチューム<b>${(P.costumes || []).length}/${MQ.COSTUMES.length}</b></div>
       <div class="st">けいけんち<b>あと ${CFG.expNeed(P.lv) - P.exp}</b></div>
       <div class="st">コイン<b>${P.coins}</b></div>
       <div class="st">学年<b>${P.grade}年</b></div>
@@ -492,7 +499,7 @@
       (P.wazaBoost ? `<div class="waza" style="color:var(--waza)">技ゲージ たまりやすさ +${P.wazaBoost}</div>` : '');
   }
   function bag(back) {
-    const el = screen('bagscr', `<div class="win bag"><h2>かばん・つよさ <button class="btn small" id="back">◀ もどる</button></h2>
+    const el = screen('bagscr', `<div class="win bag"><h2>かばん・つよさ <button class="btn small" id="toc" style="margin-left:auto">きがえ ▶</button><button class="btn small" id="back" style="margin-left:0">◀ もどる</button></h2>
       <div class="bagcols"><div class="bagcol" style="flex:.95"><h3>つよさ</h3><div id="stat"></div></div>
       <div class="bagcol" style="flex:1.7"><h3>薬</h3><div id="items"></div></div>
       <div class="bagcol"><h3>おぼえた技</h3><div id="wz"></div></div></div></div>`);
@@ -500,6 +507,7 @@
     const draw = () => { $('#stat').innerHTML = statusHtml(); $('#wz').innerHTML = wazaHtml(); itemRows($('#items'), draw); };
     draw();
     $('#back').onclick = () => { MQ.sfx('select'); back(); };
+    $('#toc').onclick = () => { MQ.sfx('select'); closet(() => bag(back)); };
   }
   function bagOverlay() {
     const ov = overlay(`<div class="win box" style="width:760px;text-align:left"><h2>かばん <span class="muted" style="font-size:22px">（つかっても ターンは へらない）</span></h2>
@@ -509,38 +517,103 @@
     $('#cl', ov).onclick = () => ov.remove();
   }
 
-  // ---------- ガチャ ----------
+  // ---------- ガチャ（2026-11-28 作りなおし） ----------
   function gacha() {
+    MQ.bgm('gacha');
+    const RK = MQ.RANKS;
     const el = screen('gachascr', `
-      <div class="hud"><span>ガチャ</span><span class="right"><span><span class="coin"></span><span id="coins">${P.coins}</span></span></span></div>
-      <button class="btn small abs" id="back" style="left:24px;top:110px">◀ もどる</button>
-      <div class="win oddtable"><b>10コインで 1回</b><br>ノーマル 60%<br>レア 30%<br>スーパー<br>クラウンレア 10%</div>
-      <div class="gacha-machine" id="mc"></div>
-      <button class="btn gold pullbtn" id="pull">10コインで 1回 ひく</button>`);
-    el.prepend(bgCanvas('machi', 150));
-    const mc = MQ.spriteCanvas('machine', 20, { c: '#3fd0ff', 1: '#e8343b', 2: '#9e1f2a', 3: '#ffcc33', g: '#cfe8ff' });
-    $('#mc').append(mc);
-    const upd = () => { $('#coins').textContent = P.coins; $('#pull').disabled = P.coins < CFG.gachaCost; $('#pull').textContent = P.coins < CFG.gachaCost ? `あと ${CFG.gachaCost - P.coins}コイン` : '10コインで 1回 ひく'; };
+      <div class="gsign"><span>ガチャ屋</span></div>
+      <div class="coinbox gcoins" id="gcoin"><span id="coins">${P.coins}</span></div>
+      <button class="btn small abs" id="back" style="left:24px;top:24px">◀ もどる</button>
+      <div class="win oddtable2"><div class="ot">10コインで 1回</div>
+        <div class="orow"><i style="background:${RK.n.color}"></i>ノーマル<b>70%</b></div><div class="osub">技・攻撃・守り・Lvアップの薬、コスチューム</div>
+        <div class="orow"><i style="background:${RK.r.color}"></i>レア<b>25%</b></div><div class="osub">2段階アップの薬</div>
+        <div class="orow"><i style="background:${RK.sr.color}"></i>スーパーレア<b>4%</b></div><div class="osub">3段階アップの薬</div>
+        <div class="orow"><i class="rb"></i>スーパー<br>クラウンレア<b>1%</b></div><div class="osub">ぜんぶ +10</div>
+        <div class="ocos">コスチューム ${(P.costumes || []).length} / ${MQ.COSTUMES.length}</div></div>
+      <div class="gmachine" id="mc"></div>
+      <button class="btn gold pullbtn2" id="pull">10コインで 1回 ひく</button>`);
+    const bg = document.createElement('canvas'); bg.className = 'bg'; MQ.drawShopBG(bg); el.prepend(bg);
+    $('#gcoin').prepend(MQ.spriteCanvas('coin', 4));
+    const mcv = document.createElement('canvas'); MQ.drawMachine(mcv, 0, 0); mcv.style.width = (52 * 7) + 'px'; mcv.style.height = (66 * 7) + 'px';
+    $('#mc').append(mcv);
+    const upd = () => {
+      $('#coins').textContent = P.coins; const pb = $('#pull'); if (!pb) return;
+      pb.disabled = P.coins < CFG.gachaCost; pb.textContent = P.coins < CFG.gachaCost ? `あと ${CFG.gachaCost - P.coins}コイン` : '10コインで 1回 ひく';
+      $('.ocos').textContent = `コスチューム ${(P.costumes || []).length} / ${MQ.COSTUMES.length}`;
+    };
     upd();
     $('#back').onclick = () => { MQ.sfx('select'); map(); };
+    let busy = false;
     $('#pull').onclick = async () => {
-      if (P.coins < CFG.gachaCost) return;
+      if (busy || P.coins < CFG.gachaCost) return;
+      busy = true;
       P.coins -= CFG.gachaCost;
-      const id = MQ.rollGacha(rand), it = MQ.ITEMS[id];
-      P.bag[id] = (P.bag[id] || 0) + 1; save(); upd();
-      $('#pull').disabled = true; MQ.sfx('gacha'); anim($('#mc'), 'shake', 820);
+      const g = MQ.rollGacha(rand, P);
+      if (g.id === 'costume') P.costumes.push(g.cos); else P.bag[g.id] = (P.bag[g.id] || 0) + 1;
+      save(); upd(); $('#pull').disabled = true;
+      // ハンドルを回す → カプセルが ころがり出る
+      MQ.sfx('gacha'); MQ.bgmDuck && MQ.bgmDuck();
+      for (let f = 1; f <= 8; f++) { MQ.drawMachine(mcv, f, f); await wait(95); }
+      MQ.drawMachine(mcv, 0, 0);
+      const cap = MQ.capsuleCanvas(g.rank); cap.className = 'gcap'; el.append(cap);
       await wait(900);
-      MQ.sfx(it.rank);
-      const rv = h(`<div class="reveal ${it.rank}"><div class="light"></div><div class="rank">${{ n: 'ノーマル', r: '★ レア ★', s: '★★ スーパークラウンレア ★★' }[it.rank]}</div>
-        <div class="pot"></div><div class="win box"><b>${it.name}</b><span>${it.desc}<br>かばんに 入れたよ</span></div>
-        <div class="row"><button class="btn" id="again">もう1回</button><button class="btn" id="tobag">かばんを 見る</button><button class="btn" id="ok">とじる</button></div></div>`);
-      rv.querySelector('.pot').append(MQ.potionCanvas(id, 16));
+      for (let k = 0; k < 3; k++) { anim(cap, 'shake', 300); MQ.sfx('select'); await wait(g.rank === 'n' ? 260 : 380); }
+      const op = MQ.capsuleCanvas(g.rank, true); op.className = 'gcap open'; cap.replaceWith(op);
+      MQ.sfx(g.rank === 'sr' ? 'r' : g.rank);
+      if (g.rank === 's' || g.rank === 'sr') { const f = h('<div class="fx on" style="background:#fff;opacity:1"></div>'); el.append(f); setTimeout(() => f.remove(), 400); }
+      await wait(350);
+      op.remove();
+      reveal(g);
+      busy = false;
+    };
+    function reveal(g) {
+      const it = MQ.ITEMS[g.id], cos = g.cos && MQ.COSTUMES.find(c => c.id === g.cos);
+      const rname = { n: 'ノーマル', r: '★ レア ★', sr: '★★ スーパーレア ★★', s: '★★★ スーパークラウンレア ★★★' }[g.rank];
+      let title, desc, extra = '';
+      if (g.id === 'costume') { title = 'コスチューム「' + cos.name + '」'; desc = MQ.bonusText(cos) + '<br>きがえで いつでも 着られるよ'; extra = '<button class="btn gold" id="wear">すぐ 着る</button>'; }
+      else if (g.dup) { title = it.name; desc = `「${cos.name}」は もう 持っていたので<br>かわりに 回復の薬を もらったよ`; }
+      else { title = it.name; desc = it.desc + '<br>かばんに 入れたよ'; }
+      const rv = h(`<div class="reveal ${g.rank}"><div class="light"></div><div class="rank">${rname}</div>
+        <div class="pot"></div><div class="win box"><b>${title}</b><span>${desc}</span></div>
+        <div class="row">${extra}<button class="btn" id="again">もう1回</button><button class="btn" id="ok">とじる</button></div></div>`);
+      rv.querySelector('.pot').append(g.id === 'costume' ? MQ.heroCanvas(g.cos, 11) : MQ.potionCanvas(g.id, 16));
+      if (g.rank === 's' || g.rank === 'sr') for (let i = 0; i < 14; i++) rv.append(h(`<i class="spark" style="left:${200 + Math.random() * 780}px;top:${120 + Math.random() * 520}px;animation-delay:${(Math.random() * 0.8).toFixed(2)}s"></i>`));
       el.append(rv);
       rv.querySelector('#again').disabled = P.coins < CFG.gachaCost;
       rv.querySelector('#again').onclick = () => { rv.remove(); upd(); $('#pull').click(); };
-      rv.querySelector('#tobag').onclick = () => bag(gacha);
       rv.querySelector('#ok').onclick = () => { rv.remove(); upd(); };
+      const w = rv.querySelector('#wear'); if (w) w.onclick = () => { P.costume = g.cos; P.hp = Math.min(P.hp, MQ.maxHp(P)); save(); MQ.sfx('lvup'); w.disabled = true; w.textContent = '着た！'; };
+    }
+  }
+
+  // ---------- きがえ（コスチューム） ----------
+  function closet(back) {
+    let pick = P.costume;
+    const el = screen('closetscr', `<div class="win bag"><h2>きがえ <span class="muted" style="font-size:22px">コスチュームを 着ると 見た目が かわって 少し 強くなる</span><button class="btn small" id="back">◀ もどる</button></h2>
+      <div class="bagcols"><div class="bagcol cpreview"><div class="cstage" id="cst"></div><div class="cnm" id="cnm"></div><div class="cbn" id="cbn"></div>
+        <button class="btn gold" id="wear">着る</button></div>
+        <div class="bagcol" style="flex:2"><div class="cgrid" id="cg"></div></div></div></div>`);
+    el.prepend(bgCanvas('shiro', 128));
+    const draw = () => {
+      const c = MQ.COSTUMES.find(x => x.id === pick);
+      $('#cst').innerHTML = ''; $('#cst').append(MQ.heroCanvas(pick, 11));
+      $('#cnm').textContent = c ? c.name : 'いつもの 服';
+      $('#cbn').textContent = c ? MQ.bonusText(c) : 'おまけ なし';
+      const wear = $('#wear'); wear.disabled = pick === P.costume; wear.textContent = pick === P.costume ? '着ている' : '着る';
+      const g = $('#cg'); g.innerHTML = '';
+      [null].concat(MQ.COSTUMES.map(x => x.id)).forEach(id => {
+        const have = id === null || P.costumes.includes(id);
+        const cell = h(`<button class="ccell ${id === pick ? 'sel' : ''} ${id === P.costume ? 'on' : ''} ${have ? '' : 'lock'}"></button>`);
+        if (have) { cell.append(MQ.heroCanvas(id, 3)); cell.append(h(`<span>${id ? MQ.COSTUMES.find(x => x.id === id).name : 'いつもの服'}</span>`)); }
+        else cell.append(h('<b>？</b>'), h('<span>ガチャで 出る</span>'));
+        cell.onclick = () => { if (!have) { MQ.sfx('ng'); return; } MQ.sfx('select'); pick = id; draw(); };
+        g.append(cell);
+      });
     };
+    draw();
+    $('#wear').onclick = () => { P.costume = pick; P.hp = Math.min(P.hp, MQ.maxHp(P)); save(); MQ.sfx('lvup'); draw(); };
+    $('#back').onclick = () => { MQ.sfx('select'); back(); };
   }
 
   // ---------- 図鑑 ----------
@@ -568,12 +641,14 @@
   function settings() {
     const el = screen('setscr', `<div class="win panel"><h2>設定</h2>
       <div class="setrow"><span class="lbl">学年</span>${[3, 4, 5, 6].map(g => `<button class="btn ${P.grade === g ? 'gold' : ''}" data-g="${g}" style="width:130px">${g}年</button>`).join('')}</div>
-      <div class="setrow"><span class="lbl">音</span><button class="btn" id="snd">${MQ.soundOn ? 'ON' : 'OFF'}</button></div>
+      <div class="setrow"><span class="lbl">効果音</span><button class="btn" id="snd">${MQ.soundOn ? 'ON' : 'OFF'}</button></div>
+      <div class="setrow"><span class="lbl">BGM</span><button class="btn" id="bgm">${MQ.bgmOn ? 'ON' : 'OFF'}</button></div>
       <div class="setrow"><span class="lbl">記録</span><button class="btn" id="del">この記録を けす</button></div>
       <div style="display:flex;gap:20px;margin-top:40px"><button class="btn small" id="back">◀ マップへ</button><button class="btn small" id="ttl" style="margin-left:auto">タイトルへ</button></div></div>`);
     el.prepend(bgCanvas('shiro', 150));
     el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { P.grade = +b.dataset.g; save(); MQ.sfx('select'); settings(); });
     $('#snd').onclick = e => { MQ.setSound(!MQ.soundOn); e.target.textContent = MQ.soundOn ? 'ON' : 'OFF'; MQ.sfx('select'); };
+    $('#bgm').onclick = e => { MQ.setBgm(!MQ.bgmOn); e.target.textContent = MQ.bgmOn ? 'ON' : 'OFF'; MQ.sfx('select'); };
     $('#del').onclick = () => confirmBox(`「${esc(P.name)}」の 記録を けしますか？`, 'けす', () => confirmBox('ほんとうに けしますか？ もとに もどせません。', 'けす', () => { store.slots[slotNo] = null; P = null; viewStage = null; try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} title(); }));
     $('#back').onclick = () => { MQ.sfx('select'); map(); };
     $('#ttl').onclick = () => { MQ.sfx('select'); viewStage = null; selArea = null; title(); };
@@ -581,6 +656,7 @@
 
   // ---------- エンディング ----------
   function ending() {
+    MQ.bgm('ending');
     P.ended = true; save(); MQ.sfx('lvup');
     const st = P.stats, rate = st.solved ? Math.round(st.correct / st.solved * 100) : 0;
     const subjLines = MQ.SUBJ_KEYS.map(k => { const v = st.bySubj[k] || [0, 0]; return `${MQ.SUBJ[k].name} ${v[1]}/${v[0]}問`; }).join('　');
@@ -588,7 +664,7 @@
       <div class="win box">${esc(P.name)}の ぼうけん　Lv${P.lv}<br>といた問題 ${st.solved}問（正解 ${rate}%）<br>${subjLines}<br>むずかしい問題の 正解 ${st.hard}問</div>
       <div class="row" style="display:flex;gap:20px"><button class="btn gold" id="m">マップへ</button><button class="btn" id="t">タイトルへ</button></div></div>`);
     el.prepend(bgCanvas('machi', 150));
-    const hero = MQ.spriteCanvas('hero', 8); hero.className = 'sp'; hero.style.left = '120px'; hero.style.top = '560px'; el.append(hero);
+    const hero = MQ.heroCanvas(P.costume, 8); hero.className = 'sp'; hero.style.left = '120px'; hero.style.top = '560px'; el.append(hero);
     $('#m').onclick = () => { viewStage = 4; map(); };
     $('#t').onclick = () => { viewStage = null; title(); };
   }

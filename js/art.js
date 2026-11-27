@@ -23,23 +23,33 @@
     [ E('donguri', 'どんぐりボウズ', 'acorn', 'sansu', { 1: '#d9963f', 2: '#b0702a', 3: '#a0653a', 4: '#4a2a14' }),
       E('kinokoro', 'キノコロ', 'mush', 'kokugo', { 1: '#e8443b', 2: '#a8262a', 3: '#fff0d0', 4: '#e0c49a' }),
       E('piyodori', 'ピヨドリ', 'bird', 'rika', { 1: '#ffd84a', 2: '#e0a020', 3: '#ff8a2a', 4: '#7cc84a' }),
-      E('happaobake', 'はっぱオバケ', 'ghost', 'shakai', { 1: '#8fe07a', 2: '#4caf50' }) ],
+      E('happaobake', 'はっぱオバケ', 'ghost', 'shakai', { 1: '#8fe07a', 2: '#4caf50' }),
+      E('kaerun', 'カエルン', 'frog', 'kokugo', { 1: '#6fd05a', 2: '#3f8f3a', 3: '#e8f0a0' }),
+      E('kusahebi', 'くさヘビ', 'snake', 'sansu', { 1: '#8fd04a', 2: '#4f8a2a', 3: '#f0e890' }) ],
     [ E('magumakinoko', 'マグマキノコ', 'mush', 'rika', { 1: '#ff7a1a', 2: '#b23a12', 3: '#ffd8a8', 4: '#d89a6a' }),
       E('hinotori', 'ヒノトリ', 'bird', 'kokugo', { 1: '#ff5a3a', 2: '#c02a1a', 3: '#ffcc33', 4: '#ffcc33' }),
       E('honoobake', 'ほのおオバケ', 'ghost', 'sansu', { 1: '#ffb03a', 2: '#ff6a1a' }),
-      E('youganiwa', 'ようがんイワ', 'golem', 'shakai', { 1: '#6a4040', 2: '#4a2a2a', 3: '#ff7a1a' }) ],
+      E('youganiwa', 'ようがんイワ', 'golem', 'shakai', { 1: '#6a4040', 2: '#4a2a2a', 3: '#ff7a1a' }),
+      E('hinotama', 'ひのたま', 'wisp', 'kokugo', { 1: '#ffe066', 3: '#ff5a1a' }),
+      E('yougangani', 'ようがんガニ', 'crab', 'rika', { 1: '#e0402a', 2: '#8a1f12' }) ],
     [ E('yoroiknight', 'よろいナイト', 'armor', 'shakai', { 1: '#c9d3e0', 2: '#8a95a8', 3: '#3d6fe0', 4: '#2a2f45' }),
       E('koumorin', 'コウモリン', 'bat', 'rika', { 1: '#8f6bd8', 2: '#5a3fa0' }),
       E('ishigolem', 'いしゴーレム', 'golem', 'sansu', { 1: '#a8a6b8', 2: '#76738a', 3: '#7cc84a' }),
-      E('oshirobake', 'おしろオバケ', 'ghost', 'kokugo', { 1: '#e8f0ff', 2: '#a8b8e0' }) ],
+      E('oshirobake', 'おしろオバケ', 'ghost', 'kokugo', { 1: '#e8f0ff', 2: '#a8b8e0' }),
+      E('madousho', 'まどうしょ', 'bookmon', 'rika', { 1: '#3d6fe0', 2: '#ffcc33' }),
+      E('ishihebi', 'いしヘビ', 'snake', 'shakai', { 1: '#a8a6b8', 2: '#6a6788', 3: '#d8d6e4' }) ],
     [ E('maboroshi', 'まぼろしオバケ', 'ghost', 'rika', { 1: '#c99bff', 2: '#8a5ad8' }),
       E('yamikoumori', 'やみコウモリ', 'bat', 'shakai', { 1: '#4a3a5a', 2: '#2a1f36' }),
       E('akayoroi', 'あかよろい', 'armor', 'sansu', { 1: '#e05a5a', 2: '#a03030', 3: '#ffcc33', 4: '#2a1a1a' }),
-      E('rousokudori', 'ろうそくどり', 'bird', 'kokugo', { 1: '#7ab8ff', 2: '#4a7ad8', 3: '#ffcc33', 4: '#ff7a1a' }) ],
+      E('rousokudori', 'ろうそくどり', 'bird', 'kokugo', { 1: '#7ab8ff', 2: '#4a7ad8', 3: '#ffcc33', 4: '#ff7a1a' }),
+      E('noroinohon', 'のろいの本', 'bookmon', 'shakai', { 1: '#7a2a8a', 2: '#ffcc33' }),
+      E('aohinotama', 'あおいひのたま', 'wisp', 'sansu', { 1: '#c8f0ff', 3: '#3f8ae0' }) ],
     [ E('karasun', 'カラスン', 'bird', 'shakai', { 1: '#3a3a4a', 2: '#22222e', 3: '#ffcc33', 4: '#5a5a7a' }),
       E('neonkoumori', 'ネオンコウモリ', 'bat', 'sansu', { 1: '#3fd0ff', 2: '#2a8ab8' }),
       E('tetsugolem', 'てつゴーレム', 'golem', 'kokugo', { 1: '#7a90b0', 2: '#4f6080', 3: '#ffcc33' }),
-      E('dorokinoko', 'どろキノコ', 'mush', 'rika', { 1: '#8a6a3a', 2: '#5a4224', 3: '#d8e8a0', 4: '#a8b870' }) ]
+      E('dorokinoko', 'どろキノコ', 'mush', 'rika', { 1: '#8a6a3a', 2: '#5a4224', 3: '#d8e8a0', 4: '#a8b870' }),
+      E('minatogani', 'みなとガニ', 'crab', 'kokugo', { 1: '#ff8a3a', 2: '#b04a1a' }),
+      E('amagaeru', 'あまガエル', 'frog', 'sansu', { 1: '#5ad0c0', 2: '#2a8a80', 3: '#f0f8d0' }) ]
   ];
   MQ.BOSSES = [
     E('donguriking', 'どんぐり大王', 'acorn', 'all', { 1: '#e0a848', 2: '#b07a2a', 3: '#ffcc33', 4: '#a06a10' }),
@@ -48,12 +58,43 @@
     E('maboroshiqueen', 'まぼろしの女王', 'ghost', 'all', { 1: '#ffb8e0', 2: '#d870b0' }),
     E('kurodragon', 'くろドラゴン', 'dragon', 'all', { 1: '#3a6a5a', 2: '#22443a', 3: '#d8c87a', 4: '#5a3a7a' })
   ];
+  // コスチュームの色（主人公の文字 h髪 r鉢巻 b/B服 c/Cマント n靴 g剣）と ぼうし
+  MQ.COSTUME_LOOK = {
+    aka: { pal: { b: '#d83a3a', B: '#8a1f1f', c: '#ffcc33', C: '#b08a10' } },
+    mori: { pal: { b: '#3fa04a', B: '#24602c', c: '#8a6a3a', C: '#4a3418', r: '#3fa04a' } },
+    umi: { pal: { b: '#3fb8e0', B: '#1f6a8a', c: '#1f3f8a', C: '#142a5a', r: '#3fd0ff' } },
+    himawari: { pal: { b: '#ffcc33', B: '#c8901a', c: '#ff8a2a', C: '#b0501a', r: '#ff8a2a' } },
+    sakura: { pal: { b: '#ff9ac0', B: '#c85a8a', c: '#fff6d8', C: '#d8c8b0', r: '#ff5a9a' } },
+    yoru: { pal: { b: '#3a3a5a', B: '#22223a', c: '#6a3a9a', C: '#3a1f5a', r: '#6a3a9a' } },
+    yuki: { pal: { b: '#e8f0ff', B: '#a8b8d8', c: '#8ac8ff', C: '#4a8ad8', h: '#c8e0ff', r: '#8ac8ff' } },
+    honoo: { pal: { b: '#ff5a1a', B: '#a82a0a', c: '#ffcc33', C: '#ff7a1a', h: '#d8301a', r: '#ffcc33' } },
+    ninja: { pal: { b: '#3a3a48', B: '#22222e', c: '#4a4a5a', C: '#22222e', r: '#22222e', q: '#22222e', n: '#22222e' }, mask: true },
+    mahou: { pal: { b: '#7a4ad8', B: '#4a2a8a', c: '#3a2a6a', C: '#22184a', 3: '#7a4ad8' }, hat: 'hat_mahou' },
+    kishi: { pal: { b: '#c9d3e0', B: '#7c8798', c: '#3d6fe0', C: '#26449a', g: '#e8f0ff', G: '#8a95a8' }, hat: 'hat_kishi' },
+    ouji: { pal: { b: '#f0f0ff', B: '#a8b0d8', c: '#d83a3a', C: '#8a1f1f' }, hat: 'hat_ouji' },
+    kin: { pal: { b: '#ffcc33', B: '#c8901a', c: '#ffe680', C: '#c8a030', r: '#ff5a5a', n: '#c8901a' } },
+    kuro: { pal: { b: '#2a2a3a', B: '#14141e', c: '#a8283a', C: '#5a1020', h: '#e8e8f0', r: '#a8283a' } },
+    niji: { pal: { b: '#ff5a5a', B: '#4c8dff', c: '#46d16a', C: '#ffcc33', r: '#c99bff', n: '#ff8a2a' } }
+  };
+  // コスチュームを着た主人公の 文字の並びと色
+  MQ.heroLook = function (cid) {
+    const L = MQ.COSTUME_LOOK[cid];
+    let rows = MQ.SPR.hero.slice();
+    if (L && L.hat) { const hat = MQ.SPR[L.hat]; rows = hat.concat(rows.slice(hat.length)); }
+    if (L && L.mask) { const m = MQ.SPR.mask_ninja; rows[6] = m[0]; rows[7] = m[1]; }
+    return { rows, pal: L ? L.pal : null };
+  };
+  MQ.heroCanvas = function (cid, scale, top) {
+    const L = MQ.heroLook(cid);
+    return MQ.drawSprite(document.createElement('canvas'), top ? L.rows.slice(0, top) : L.rows, scale, L.pal);
+  };
+
   MQ.allEnemies = () => MQ.ENEMIES.flat().concat(MQ.BOSSES);
 
   // エリアの何体目の敵か
   MQ.enemyFor = function (s, a, i) {
     if (a === 4) return MQ.BOSSES[s];
-    return MQ.ENEMIES[s][(a + i) % 4];
+    return MQ.ENEMIES[s][(a * 3 + i) % MQ.ENEMIES[s].length];
   };
 
   // 文字の並びを絵にする
@@ -251,6 +292,99 @@
     if (key === 'nohara') for (let n = 0; n < 60; n++) { const px = Math.floor(R() * W), py = 24 + Math.floor(R() * (H - 24)); if (blocked(px, py, 1, 1)) continue; x.fillStyle = ['#fff6d8', '#ffcc33', '#ff8fa0'][n % 3]; x.fillRect(px, py, 1, 1); }
     if (key === 'kazan') for (let n = 0; n < 30; n++) { x.fillStyle = n % 2 ? '#ffcc33' : '#ff7a1a'; x.fillRect(Math.floor(R() * W), 24 + Math.floor(R() * (H - 24)), 1, 1); }
     for (let r = 0; r < 4; r++) { x.fillStyle = `rgba(10,8,24,${0.32 - r * 0.07})`; x.fillRect(r, r, W - r * 2, 1); x.fillRect(r, H - 1 - r, W - r * 2, 1); x.fillRect(r, r, 1, H - r * 2); x.fillRect(W - 1 - r, r, 1, H - r * 2); }
+    return cv;
+  };
+
+  // ---------- ガチャ（2026-11-28 画質アップ：その場で描く大きなガチャマシン） ----------
+  const CAPS = ['#ff5a5a', '#ffcc33', '#3fd0ff', '#c99bff', '#6fd05a', '#ff8fd0'];
+  function px(x, c, X, Y, w, h) { x.fillStyle = c; x.fillRect(X, Y, w || 1, h || 1); }
+  function ring(x, cx, cy, r, inside) {
+    for (let y = -r; y <= r; y++) for (let X = -r; X <= r; X++) { const d = X * X + y * y; if (d <= r * r + r * 0.8) inside(cx + X, cy + y, d); }
+  }
+  // 小さなカプセル（低い解像度の中に描く）
+  function capsuleAt(x, cx, cy, r, col, open) {
+    ring(x, cx, cy, r, (X, Y, d) => {
+      const edge = d > (r - 1) * (r - 1) + (r - 1) * 0.8;
+      px(x, edge ? '#1a1426' : (Y < cy ? col : (Y === cy ? '#1a1426' : '#f4f4f8')), X, Y);
+    });
+    px(x, '#ffffff', cx - Math.ceil(r / 2), cy - Math.ceil(r / 2));
+  }
+  // マシン本体。frame＝ハンドルの向き(0-3)、jig＝中のカプセルのゆれ
+  MQ.drawMachine = function (cv, frame, jig) {
+    const W = 52, H = 66; cv.width = W; cv.height = H;
+    const x = cv.getContext('2d'); x.clearRect(0, 0, W, H);
+    const R = rnd(5 + (jig || 0));
+    // ドーム（ガラス）
+    ring(x, 26, 23, 22, (X, Y, d) => {
+      const edge = d > 21 * 21 + 17;
+      px(x, edge ? '#1a1426' : ((X + Y) % 2 ? '#bfe0fa' : '#a8d2f2'), X, Y);
+    });
+    // 中のカプセル（下に たまっている）
+    const spots = [[14, 34], [22, 36], [30, 35], [38, 33], [10, 27], [18, 28], [26, 29], [34, 27], [42, 25], [14, 20], [22, 21], [31, 21], [38, 17], [20, 13], [29, 12]];
+    spots.forEach(([sx, sy], i) => {
+      const j = jig ? Math.round(R() * 2 - 1) : 0;
+      capsuleAt(x, sx + j, sy + (jig ? Math.round(R() * 2 - 1) : 0), 4, CAPS[i % CAPS.length]);
+    });
+    // ガラスの光
+    for (let i = 0; i < 9; i++) { px(x, 'rgba(255,255,255,.85)', 10 + i, 12 - Math.round(Math.sqrt(i) * 3) + 6, 1, 2); }
+    px(x, 'rgba(255,255,255,.6)', 40, 30, 2, 5);
+    // 金の首わ
+    px(x, '#1a1426', 6, 43, 40, 5); px(x, '#ffcc33', 7, 44, 38, 3); px(x, '#fff0a0', 7, 44, 38, 1); px(x, '#c8901a', 7, 46, 38, 1);
+    // 本体
+    px(x, '#1a1426', 4, 47, 44, 19);
+    for (let Y = 48; Y < 65; Y++) for (let X = 5; X < 47; X++) px(x, X < 9 ? '#ff7a7a' : X > 42 ? '#a8262a' : (Y > 61 ? '#b8303a' : '#e8343b'), X, Y);
+    px(x, '#ffb0b0', 5, 48, 41, 1);
+    // ロゴの板
+    px(x, '#1a1426', 14, 49, 24, 5); px(x, '#fff6d8', 15, 50, 22, 3);
+    [[17, 'k'], [20, 'k'], [23, 'k'], [26, 'k'], [29, 'k'], [32, 'k']].forEach(([X], i) => px(x, ['#ff5a5a', '#ffcc33', '#3fd0ff', '#6fd05a', '#c99bff', '#ff8fd0'][i], X, 51, 2, 1));
+    // コインの口
+    px(x, '#1a1426', 37, 56, 7, 6); px(x, '#ffcc33', 38, 57, 5, 4); px(x, '#1a1426', 40, 57, 1, 4);
+    // 出口
+    px(x, '#1a1426', 20, 57, 12, 8); px(x, '#3a1418', 21, 58, 10, 6); px(x, '#5a2a30', 21, 58, 10, 1);
+    // ハンドル（4つの向き）
+    const hx = 12, hy = 58;
+    ring(x, hx, hy, 5, (X, Y, d) => px(x, d > 16 + 3 ? '#1a1426' : '#e8e8f0', X, Y));
+    const dirs = [[[0, -4], [0, 4]], [[-3, -3], [3, 3]], [[-4, 0], [4, 0]], [[-3, 3], [3, -3]]][(frame || 0) % 4];
+    const [[ax, ay], [bx, by]] = dirs, n = 8;
+    for (let t = 0; t <= n; t++) { const X = Math.round(hx + ax + (bx - ax) * t / n), Y = Math.round(hy + ay + (by - ay) * t / n); px(x, '#1a1426', X - 1, Y, 3, 1); px(x, '#6a6f8e', X, Y); }
+    px(x, '#ffcc33', hx - 1, hy - 1, 2, 2);
+    return cv;
+  };
+  // 出てくるカプセル（大きい）。open で 上下に分かれる
+  MQ.capsuleCanvas = function (rank, open) {
+    const c = document.createElement('canvas'); c.width = 24; c.height = 26; const x = c.getContext('2d');
+    const top = { n: '#c9d3e0', r: '#8f7bff', sr: '#ff5a3a', s: '#ffcc33' }[rank];
+    const cx = 12, cy = 14, r = 10, gap = open ? 5 : 0;
+    ring(x, cx, cy, r, (X, Y, d) => {
+      const edge = d > (r - 1) * (r - 1) + 8;
+      if (Y === cy && !open) return px(x, '#1a1426', X, Y);
+      let col = Y < cy ? top : '#f4f4f8';
+      if (rank === 's' && Y < cy) col = CAPS[(X + 30) % CAPS.length];
+      if (rank === 'sr' && Y < cy && (X + Y) % 5 === 0) col = '#ffcc33';
+      const yy = Y < cy ? Y - gap : Y + Math.round(gap / 2);
+      if (yy < 0 || yy > 25) return;
+      px(x, edge ? '#1a1426' : col, X, yy);
+    });
+    if (!open) { px(x, '#ffffff', cx - 6, cy - 6, 2, 2); px(x, '#ffffff', cx - 4, cy - 7); }
+    return c;
+  };
+  // ガチャ屋の かべと床
+  MQ.drawShopBG = function (cv) {
+    const x = cv.getContext('2d'), W = 295, H = 205, R = rnd(3); cv.width = W; cv.height = H;
+    for (let y = 0; y < 150; y++) { px(x, y % 24 < 12 ? '#2a1f4a' : '#2e2252', 0, y, W, 1); }
+    for (let n = 0; n < 70; n++) { const X = Math.floor(R() * W), Y = Math.floor(R() * 140); px(x, n % 3 ? '#4a3a7a' : '#ffcc33', X, Y); if (n % 7 === 0) { px(x, '#fff6d8', X - 1, Y); px(x, '#fff6d8', X + 1, Y); px(x, '#fff6d8', X, Y - 1); px(x, '#fff6d8', X, Y + 1); } }
+    // たなのガチャ（小さい）
+    [[22, 92], [52, 98], [236, 92], [266, 98]].forEach(([X, Y], i) => {
+      ring(x, X, Y, 9, (a, b, d) => px(x, d > 72 ? '#1a1426' : '#a8d2f2', a, b));
+      for (let k = 0; k < 4; k++) capsuleAt(x, X - 4 + (k % 2) * 7, Y + (k < 2 ? 1 : -4), 2, CAPS[(i + k) % 6]);
+      px(x, '#1a1426', X - 8, Y + 8, 17, 12); px(x, ['#3d6fe0', '#46d16a', '#ff8a2a', '#c99bff'][i], X - 7, Y + 9, 15, 10);
+    });
+    // 床
+    for (let y = 150; y < H; y++) for (let X = 0; X < W; X++) px(x, ((Math.floor(X / 12) + Math.floor((y - 150) / 8)) % 2) ? '#3a2a5a' : '#2a1f42', X, y);
+    px(x, '#ffcc33', 0, 150, W, 1); px(x, '#1a1426', 0, 151, W, 1);
+    // スポットライト
+    for (let y = 0; y < 170; y++) { const w = 20 + y * 0.55; x.fillStyle = 'rgba(255,240,180,0.06)'; x.fillRect(Math.round(147 - w), y, Math.round(w * 2), 1); }
+    for (let y = -4; y <= 4; y++) { const w = Math.round(46 * Math.sqrt(1 - y * y / 20)); x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(147 - w, 153 + y, w * 2, 1); }
     return cv;
   };
 })();

@@ -7,6 +7,7 @@
   MQ.setSound = function (on) {
     MQ.soundOn = on;
     try { localStorage.setItem('manabiquest.sound', on ? 'on' : 'off'); } catch (e) {}
+    MQ.bgmRefresh && MQ.bgmRefresh();
   };
   function tone(freq, start, dur, type, vol) {
     const o = ctx.createOscillator(), g = ctx.createGain();
@@ -46,4 +47,92 @@
       SEQ[name] && SEQ[name]();
     } catch (e) {}
   };
+
+  // ---------- BGM（2026-11-28 子どものアップデート案。曲はすべてオリジナル） ----------
+  // 1文字ずつ 8分音符。「-」はのばす、「.」は休み。| は小節の区切り（読みやすさのため）
+  const TR = {
+    map: { bpm: 116, lead:
+      'E5 - G5 E5 C5 - D5 E5 | F5 - A5 F5 D5 - E5 F5 | G5 - E5 C5 D5 - B4 G4 | C5 - - - . . G4 - |' +
+      'E5 - G5 E5 C5 - D5 E5 | F5 - A5 F5 D5 - C6 B5 | A5 - G5 F5 E5 - D5 B4 | C5 - - - . . . . |',
+      bass: 'C3 . G2 . C3 . G2 . | F2 . C3 . F2 . C3 . | G2 . D3 . G2 . B2 . | C3 . G2 . C3 . . . |' +
+            'C3 . G2 . C3 . G2 . | F2 . C3 . D3 . A2 . | F2 . C3 . G2 . G2 . | C3 . G2 . C3 . . . |' },
+    battle: { bpm: 150, lead:
+      'A4 C5 E5 C5 A4 C5 E5 G5 | F5 E5 D5 E5 C5 - A4 - | G4 B4 D5 B4 G4 B4 D5 F5 | E5 D5 C5 B4 A4 - E4 - |' +
+      'A4 C5 E5 A5 G5 E5 C5 E5 | F5 A5 G5 F5 E5 - C5 - | D5 F5 E5 D5 C5 B4 A4 G4 | A4 - - - E4 - A4 - |',
+      bass: 'A2 A2 A3 A2 A2 A2 A3 A2 | F2 F2 F3 F2 F2 F2 F3 F2 | G2 G2 G3 G2 G2 G2 G3 G2 | E2 E2 E3 E2 E2 E2 E3 E2 |' +
+            'A2 A2 A3 A2 A2 A2 A3 A2 | F2 F2 F3 F2 F2 F2 F3 F2 | D2 D2 D3 D2 G2 G2 G3 G2 | A2 A2 A3 A2 A2 . A2 . |' },
+    boss: { bpm: 168, lead:
+      'D5 . D5 F5 . E5 D5 C5 | A4 . A4 C5 . D5 E5 . | F5 . F5 A5 . G5 F5 E5 | D5 E5 F5 G5 A5 - - - |' +
+      'G5 . G5 A#5 . A5 G5 F5 | E5 . C5 . E5 F5 G5 . | A5 G5 F5 E5 D5 C5 A#4 A4 | D5 - - - D4 - - - |',
+      bass: 'D2 D3 D2 D3 D2 D3 D2 D3 | A1 A2 A1 A2 A1 A2 A1 A2 | F2 F3 F2 F3 F2 F3 F2 F3 | A1 A2 A1 A2 C2 C3 C#2 C#3 |' +
+            'G2 G3 G2 G3 G2 G3 G2 G3 | C2 C3 C2 C3 C2 C3 C2 C3 | A#1 A#2 A#1 A#2 A1 A2 A1 A2 | D2 D3 D2 D3 D2 . D2 . |' },
+    gacha: { bpm: 132, lead:
+      'G5 E5 C5 E5 G5 C6 G5 E5 | F5 D5 B4 D5 F5 A5 G5 - | E5 C5 A4 C5 E5 A5 G5 E5 | D5 E5 F5 D5 G5 - . . |',
+      bass: 'C3 . E3 . G3 . E3 . | G2 . B2 . D3 . B2 . | A2 . C3 . E3 . C3 . | G2 . G2 . G2 . . . |' },
+    ending: { bpm: 96, lead:
+      'C5 - E5 - G5 - - E5 | F5 - A5 - C6 - - - | B5 - A5 - G5 - E5 - | F5 - - D5 G5 - - - |' +
+      'C5 - E5 - G5 - - C6 | A5 - G5 - F5 - E5 - | D5 - E5 F5 G5 - B4 - | C5 - - - - - . . |',
+      bass: 'C3 - G2 - C3 - G2 - | F2 - C3 - F2 - C3 - | G2 - D3 - G2 - D3 - | G2 - B2 - G2 - . . |' +
+            'C3 - G2 - C3 - G2 - | F2 - C3 - F2 - A2 - | G2 - D3 - G2 - G2 - | C3 - G2 - C3 - . . |' }
+  };
+  const NOTE = { C: -9, 'C#': -8, D: -7, 'D#': -6, E: -5, F: -4, 'F#': -3, G: -2, 'G#': -1, A: 0, 'A#': 1, B: 2 };
+  const freq = n => { const m = n.match(/^([A-G]#?)(\d)$/); return 440 * Math.pow(2, (NOTE[m[1]] + (m[2] - 4) * 12) / 12); };
+  const parse = str => str.replace(/\|/g, ' ').trim().split(/\s+/);
+  MQ.bgmOn = true;
+  try { MQ.bgmOn = localStorage.getItem('manabiquest.bgm') !== 'off'; } catch (e) {}
+  let want = null, cur = null, timer = null, step = 0, nextT = 0, master = null;
+  function ensure() {
+    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return false; } }
+    if (ctx.state === 'suspended') ctx.resume();
+    return true;
+  }
+  function play(name) {
+    stopNow();
+    const T = TR[name]; if (!T || !MQ.bgmOn || !MQ.soundOn || !ensure()) return;
+    cur = name; step = 0; nextT = ctx.currentTime + 0.08;
+    master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
+    const lead = parse(T.lead), bass = parse(T.bass), dur = 60 / T.bpm / 2, len = Math.max(lead.length, bass.length);
+    const voice = (seq, i, t, type, vol, oct) => {
+      const n = seq[i % seq.length]; if (n === '.' || n === '-') return;
+      let k = 1; while (seq[(i + k) % seq.length] === '-' && k < 8) k++;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.value = freq(n) * (oct || 1);
+      const len2 = dur * k * 0.92;
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.01);
+      g.gain.setValueAtTime(vol, t + Math.max(0.02, len2 - 0.05)); g.gain.linearRampToValueAtTime(0.0001, t + len2);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + len2 + 0.02);
+    };
+    timer = setInterval(() => {
+      while (nextT < ctx.currentTime + 0.15) {
+        voice(lead, step, nextT, 'square', 0.028);
+        voice(bass, step, nextT, 'triangle', 0.075);
+        if (cur === 'battle' || cur === 'boss') { if (step % 2 === 0) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.value = step % 4 ? 2400 : 120; g.gain.setValueAtTime(step % 4 ? 0.006 : 0.03, nextT); g.gain.exponentialRampToValueAtTime(0.0001, nextT + 0.05); o.connect(g); g.connect(master); o.start(nextT); o.stop(nextT + 0.06); } }
+        nextT += dur; step = (step + 1) % len;
+      }
+    }, 30);
+  }
+  function stopNow() {
+    if (timer) clearInterval(timer); timer = null;
+    if (master) { try { master.gain.setValueAtTime(0.0001, ctx.currentTime); master.disconnect(); } catch (e) {} master = null; }
+    cur = null;
+  }
+  // 曲を かえる（同じ曲なら そのまま）
+  MQ.bgm = function (name) {
+    want = name;
+    if (cur === name && timer) return;
+    if (!ctx) return;              // まだ一度も画面を さわっていない → さわったら流す
+    play(name);
+  };
+  MQ.setBgm = function (on) {
+    MQ.bgmOn = on;
+    try { localStorage.setItem('manabiquest.bgm', on ? 'on' : 'off'); } catch (e) {}
+    if (on) { if (ensure() && want) play(want); } else stopNow();
+  };
+  MQ.bgmRefresh = function () { if (MQ.soundOn && MQ.bgmOn && want) { if (ensure()) play(want); } else stopNow(); };
+  // iPad は さわるまで音が出せないので、さいしょに さわったときに はじめる
+  addEventListener('pointerdown', function first() {
+    removeEventListener('pointerdown', first);
+    if (ensure() && want && !timer) play(want);
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopNow(); else if (want && ctx) MQ.bgmRefresh(); });
 })();

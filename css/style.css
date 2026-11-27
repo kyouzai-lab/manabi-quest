@@ -392,3 +392,49 @@ canvas.px,.px canvas{image-rendering:pixelated}
 .ans button.longer{font-size:20px}
 .stamp{top:auto;bottom:10px;right:30px;font-size:54px}
 .stamp{top:2px;bottom:auto;right:20px;font-size:40px;padding:2px 18px;border-width:5px;background:#1a1f3d}
+
+/* ---------- ガチャ（作りなおし） ---------- */
+.gsign{position:absolute;left:50%;top:20px;transform:translateX(-50%);padding:8px 40px;background:#1a1426;border:5px solid #ff8fd0;box-shadow:0 0 0 4px #1a1426,0 0 24px #ff8fd0;z-index:2}
+.gsign span{font-size:40px;color:#fff;text-shadow:0 0 8px #ff8fd0,3px 3px 0 #c83a8a;animation:neon 2s steps(1) infinite}
+@keyframes neon{0%,92%{opacity:1}94%{opacity:.4}96%{opacity:1}}
+.gcoins{position:absolute;right:24px;top:24px;margin:0}
+.gmachine{position:absolute;left:408px;top:132px;z-index:1}
+.gmachine canvas{image-rendering:pixelated;display:block}
+.oddtable2{position:absolute;right:24px;top:118px;width:300px;padding:16px 18px;font-size:20px;z-index:2}
+.oddtable2 .ot{font-size:24px;color:var(--gold);margin-bottom:8px}
+.orow{display:flex;align-items:center;gap:8px;margin-top:8px;line-height:1.2}
+.orow i{width:16px;height:16px;border:3px solid var(--ink);flex:none}
+.orow i.rb{background:linear-gradient(90deg,#ff5a5a,#ffcc33,#46d16a,#3fd0ff,#c99bff)}
+.orow b{margin-left:auto;font-weight:normal;color:var(--gold)}
+.osub{font-size:15px;color:var(--sub);margin-left:24px}
+.ocos{margin-top:12px;padding-top:8px;border-top:2px dashed #3a4170;font-size:18px}
+.pullbtn2{position:absolute;left:418px;top:688px;width:344px;min-height:96px!important;font-size:30px!important;z-index:2}
+.gcap{position:absolute;left:518px;top:520px;width:144px;height:156px;image-rendering:pixelated;z-index:3;animation:capdrop .9s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes capdrop{0%{transform:translate(-40px,-60px) scale(.3)}40%{transform:translate(0,40px) scale(1)}100%{transform:translate(0,0) scale(1)}}
+.gcap.open{animation:none;transform:scale(1.15)}
+.reveal.sr .light{background:repeating-conic-gradient(#ff7a5a 0 10deg,#ffcc33 10deg 14deg,transparent 14deg 26deg);mask:radial-gradient(circle,#000 26%,transparent 68%);-webkit-mask:radial-gradient(circle,#000 26%,transparent 68%)}
+.reveal.sr .rank{background:#ffb0a0}
+.reveal .row{flex-wrap:wrap;justify-content:center}
+.spark{position:absolute;width:12px;height:12px;background:#fff;z-index:13;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spark 1.2s steps(4) infinite}
+@keyframes spark{0%,100%{transform:scale(.2);opacity:0}50%{transform:scale(1.6);opacity:1}}
+.mapmenu2 .btn{font-size:22px;gap:6px}
+
+/* ---------- きがえ ---------- */
+.cpreview{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#5fb8ff 0 62%,#4caf50 62%)}
+.cstage{animation:bob 1.2s steps(1) infinite}
+.cstage canvas{image-rendering:pixelated;display:block}
+.cnm{font-size:28px;background:var(--win);padding:4px 16px;border:3px solid var(--edge)}
+.cbn{font-size:20px;color:var(--gold);background:var(--win);padding:2px 12px}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ccell{height:118px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:6px;background:#1a1f3d;border:3px solid #3a4170;color:var(--txt);font-family:inherit;cursor:pointer}
+.ccell canvas{image-rendering:pixelated}
+.ccell span{font-size:14px;white-space:nowrap}
+.ccell b{font-size:44px;color:#3a4170;font-weight:normal;margin-bottom:auto;margin-top:auto}
+.ccell.lock{cursor:default}
+.ccell.sel{border-color:var(--gold);background:#2a2a10}
+.ccell.on::after{content:"着ている";position:absolute;font-size:12px;background:var(--hp);color:var(--ink);padding:0 4px;margin-top:-100px}
+.ccell{position:relative}
+.mapmenu2 .btn{white-space:nowrap;padding:0 6px}
+.mapmenu2 .ic canvas{max-height:40px;max-width:44px}
+.pullbtn2{font-size:26px!important;white-space:nowrap}
+.gcap{top:560px}
